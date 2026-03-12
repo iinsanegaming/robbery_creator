@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Robbery Creator</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div id="app" class="app hidden" aria-hidden="true">
+      <div class="chrome">
+        <div class="topbar">
+          <div class="brand">
+            <div class="sigil" aria-hidden="true"></div>
+            <div class="brandText">
+              <div class="title">Robbery Creator</div>
+              <div class="subtitle">Outlaw ledger console</div>
+            </div>
+          </div>
+
+          <div class="topActions">
+            <button class="chip" id="btnRefresh" type="button" title="Refresh list">
+              <span class="chipDot chipDotGold" aria-hidden="true"></span>
+              Refresh
+            </button>
+            <button class="chip chipDanger" id="btnClose" type="button" title="Close (Esc)">
+              Close
+            </button>
+          </div>
+        </div>
+
+        <div class="body">
+          <aside class="sidebar">
+            <button class="navItem active" data-tab="create" type="button">
+              <span class="navIcon" aria-hidden="true">+</span>
+              Create
+            </button>
+            <button class="navItem" data-tab="manage" type="button">
+              <span class="navIcon" aria-hidden="true">≡</span>
+              Manage
+            </button>
+            <div class="sidebarFooter">
+              <div class="hint">
+                <div class="hintLabel">Tip</div>
+                <div class="hintText">Use search in Manage. Click an entry to edit.</div>
+              </div>
+            </div>
+          </aside>
+
+          <main class="main">
+            <section class="panel" data-panel="create">
+              <div class="panelHeader">
+                <div>
+                  <div class="panelTitle">Create a new score</div>
+                  <div class="panelDesc">Drops at your current position in-game.</div>
+                </div>
+              </div>
+
+              <div class="grid2">
+                <div class="field">
+                  <label>Label</label>
+                  <input id="c_label" type="text" placeholder="Valentine General Store Register" />
+                </div>
+                <div class="field">
+                  <label>Robbery type</label>
+                  <select id="c_type"></select>
+                </div>
+
+                <div class="field">
+                  <label>Min reward</label>
+                  <input id="c_min" type="number" min="1" step="1" value="25" />
+                </div>
+                <div class="field">
+                  <label>Max reward</label>
+                  <input id="c_max" type="number" min="1" step="1" value="75" />
+                </div>
+
+                <div class="field">
+                  <label>Duration (seconds)</label>
+                  <input id="c_duration" type="number" min="1" step="1" value="30" />
+                </div>
+                <div class="field">
+                  <label>Cooldown (seconds)</label>
+                  <input id="c_cooldown" type="number" min="0" step="1" value="900" />
+                </div>
+
+                <div class="field">
+                  <label>Required law</label>
+                  <input id="c_law" type="number" min="0" step="1" value="1" />
+                </div>
+                <div class="field">
+                  <label>Required item (optional)</label>
+                  <input id="c_item" type="text" placeholder="lockpick" />
+                </div>
+              </div>
+
+              <div class="panelActions panelActionsTight">
+                <button id="btnCreatePick" class="btn" type="button">Pick location</button>
+                <button id="btnCreateClearLoc" class="btn" type="button">Clear picked</button>
+                <div class="locReadout" id="c_loc">Location: Player position</div>
+              </div>
+
+              <div class="panelActions">
+                <button id="btnCreate" class="btn btnPrimary" type="button">Create robbery</button>
+                <button id="btnCreateClear" class="btn" type="button">Clear</button>
+              </div>
+
+              <div class="note">
+                <div class="noteTitle">Heads up</div>
+                <div class="noteText">Coordinates are pulled from your player position when you hit Create.</div>
+              </div>
+            </section>
+
+            <section class="panel hidden" data-panel="manage">
+              <div class="panelHeader">
+                <div>
+                  <div class="panelTitle">Manage ledger</div>
+                  <div class="panelDesc">Search, edit, or delete existing robberies.</div>
+                </div>
+                <div class="search">
+                  <input id="m_search" type="text" placeholder="Search by label or type..." />
+                </div>
+              </div>
+
+              <div id="list" class="list"></div>
+              <div id="empty" class="empty hidden">No entries match your search.</div>
+            </section>
+          </main>
+
+          <div id="drawer" class="drawer hidden" aria-hidden="true">
+            <div class="drawerHeader">
+              <div>
+                <div class="drawerTitle" id="e_title">Edit</div>
+                <div class="drawerSub" id="e_sub">—</div>
+              </div>
+              <button id="btnDrawerClose" class="iconBtn" type="button" title="Close">✕</button>
+            </div>
+
+            <div class="drawerBody">
+              <div class="grid2">
+                <div class="field">
+                  <label>Label</label>
+                  <input id="e_label" type="text" />
+                </div>
+                <div class="field">
+                  <label>Robbery type</label>
+                  <select id="e_type"></select>
+                </div>
+
+                <div class="field">
+                  <label>Min reward</label>
+                  <input id="e_min" type="number" min="1" step="1" />
+                </div>
+                <div class="field">
+                  <label>Max reward</label>
+                  <input id="e_max" type="number" min="1" step="1" />
+                </div>
+
+                <div class="field">
+                  <label>Duration (seconds)</label>
+                  <input id="e_duration" type="number" min="1" step="1" />
+                </div>
+                <div class="field">
+                  <label>Cooldown (seconds)</label>
+                  <input id="e_cooldown" type="number" min="0" step="1" />
+                </div>
+
+                <div class="field">
+                  <label>Required law</label>
+                  <input id="e_law" type="number" min="0" step="1" />
+                </div>
+                <div class="field">
+                  <label>Required item (optional)</label>
+                  <input id="e_item" type="text" />
+                </div>
+              </div>
+
+              <div class="toggles">
+                <label class="toggle">
+                  <input id="e_move" type="checkbox" />
+                  <span class="toggleUi"></span>
+                  Move to my current position
+                </label>
+              </div>
+
+              <div class="panelActions panelActionsTight">
+                <button id="btnEditPick" class="btn" type="button">Pick location</button>
+                <button id="btnEditClearLoc" class="btn" type="button">Clear picked</button>
+                <div class="locReadout" id="e_loc">Location: Keep existing</div>
+              </div>
+            </div>
+
+            <div class="drawerActions">
+              <button id="btnSave" class="btn btnPrimary" type="button">Save changes</button>
+              <button id="btnDelete" class="btn btnDanger" type="button">Delete</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="toast" class="toast hidden" aria-hidden="true"></div>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
+
